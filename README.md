@@ -13,7 +13,10 @@ management: a confirmed sell-off (median 12h return across the universe below
 -3%, median 24h below -4% with 12h still negative, or a 6% equity drawdown
 while the 12h median is negative) cuts exposure to a 6% probe position in the
 strongest name, and re-entry requires a confirmed reversal (median 12h above
-+2%) after a 12-bar cooldown, so bear-market rallies do not whipsaw the book.
++2% with the median 24h no longer below -1%) after a 12-bar cooldown, so
+bear-market rallies do not whipsaw the book. Per-name target weights are
+capped at 24%, leaving headroom under the harness weight cap between the
+decision bar and the fill.
 While invested, the basket refreshes at most every 36 bars and a name is
 swapped only when a challenger's volatility-normalised momentum score beats
 the weakest holding by a wide margin — turnover stays low because every round
@@ -29,6 +32,16 @@ trade count above the minimum-activity guardrail in a long quiet window.
 node main.ts   # speaks bars-replay/v1: hello/batch lines on stdin, replies on stdout
 node test.mjs  # local protocol + behaviour tests (flat, uptrend, crash, recovery, warm-up, determinism)
 ```
+
+## Testing notes
+
+`test.mjs` is a local synthetic simulator only: it speaks the
+`bars-replay/v1` protocol to `main.ts` over stdin/stdout, fills orders at
+the next bar with a modelled fee and slippage, and checks reply shape,
+sequence echo, order validity, de-risking, re-entry, warm-up behaviour and
+determinism on synthetic price paths. Results from it are local checks,
+not an official make.fun grade or a prediction of the hidden evaluation
+window; no official grade-local score is claimed here.
 
 ---
 
